@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Etichette di Natale</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #fff; color: #000; }
+  .label {
+    position: relative; background: #fff; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+  }
+  /* doppia cornice */
+  .label::before, .label::after { content: ""; position: absolute; pointer-events: none; }
+  .label::before { inset: 1.2mm; border: 0.45mm solid #000; }
+  .label::after  { inset: 2mm;   border: 0.18mm solid #000; }
+  .corner { position: absolute; width: 3mm; height: 3mm; background: #fff; z-index: 2; }
+  .corner svg { width: 100%; height: 100%; display: block; }
+  .tl { top: -0.07mm; left: -0.07mm; } .tr { top: -0.07mm; right: -0.07mm; }
+  .bl { bottom: -0.07mm; left: -0.07mm; } .br { bottom: -0.07mm; right: -0.07mm; }
+
+  .rule { display: flex; align-items: center; gap: 1.2mm; width: 70%; }
+  .rule i { flex: 1; height: 0.2mm; background: #000; }
+  .rule svg { width: 2.4mm; height: 2.4mm; }
+
+  /* ---- Cachi 50 x 30 mm ---- */
+  #cachi { width: 50mm; height: 30mm; padding: 3mm 4mm; gap: 0.6mm; }
+  #cachi .sprig { width: 17mm; height: 4.4mm; }
+  #cachi h1 { font: italic 400 15pt/1 "IM Fell English", serif; letter-spacing: 0.1mm; }
+  #cachi .year { font: 400 7.5pt/1 "IM Fell English SC", serif; letter-spacing: 1.2mm; margin-right: -1.2mm; }
+  #cachi .wish { font: italic 600 9pt/1 "Cormorant Garamond", serif; display: flex; align-items: center; gap: 1mm; margin-top: 0.4mm; }
+  #cachi .wish svg { width: 2.8mm; height: 3.4mm; }
+
+  /* ---- Cioccolata 70 x 50 mm ---- */
+  #cioccolata { width: 70mm; height: 50mm; padding: 3.4mm 5mm 3.2mm; gap: 1.3mm; }
+  #cioccolata h1 { font: italic 400 15pt/1 "IM Fell English", serif; }
+  #cioccolata .sub { font: 400 6.5pt/1 "IM Fell English SC", serif; letter-spacing: 0.7mm; margin-right: -0.7mm; }
+  #cioccolata p { font: 500 8.2pt/1.2 "Cormorant Garamond", serif; text-align: center; }
+  #cioccolata p b { font-weight: 600; }
+  #cioccolata .wish { font: italic 600 10pt/1 "Cormorant Garamond", serif; display: flex; align-items: center; gap: 1mm; }
+  #cioccolata .wish svg { width: 3.4mm; height: 3.4mm; }
+
+  .sheet { display: flex; gap: 10mm; padding: 10mm; align-items: flex-start; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- angolo: piccolo rombo -->
+    <symbol id="corner" viewBox="0 0 10 10"><path d="M5 0.5 L9.5 5 L5 9.5 L0.5 5 Z" fill="#000"/><path d="M5 3 L7 5 L5 7 L3 5 Z" fill="#fff"/></symbol>
+    <!-- stellina scintillante (al posto di 💫) -->
+    <symbol id="spark" viewBox="0 0 20 20"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0 Z" fill="#000"/></symbol>
+    <!-- abete (al posto di 🎄) -->
+    <symbol id="tree" viewBox="0 0 20 24"><path d="M10 0 L15 7 H12.5 L17.5 13.5 H14 L20 20 H0 L6 13.5 H2.5 L7.5 7 H5 Z" fill="#000"/><rect x="8.6" y="20" width="2.8" height="4" fill="#000"/></symbol>
+    <!-- rametto di pino -->
+    <symbol id="sprig" viewBox="0 0 100 26">
+      <path d="M8 13 H92" stroke="#000" stroke-width="1.3" fill="none" stroke-linecap="round"/><ellipse cx="38.0" cy="8.8" rx="4.2" ry="1.7" transform="rotate(35 38.0 8.8)" fill="#000"/><ellipse cx="38.0" cy="17.2" rx="4.2" ry="1.7" transform="rotate(-35 38.0 17.2)" fill="#000"/><ellipse cx="30.0" cy="8.8" rx="4.2" ry="1.7" transform="rotate(35 30.0 8.8)" fill="#000"/><ellipse cx="30.0" cy="17.2" rx="4.2" ry="1.7" transform="rotate(-35 30.0 17.2)" fill="#000"/><ellipse cx="22.0" cy="8.8" rx="4.2" ry="1.7" transform="rotate(35 22.0 8.8)" fill="#000"/><ellipse cx="22.0" cy="17.2" rx="4.2" ry="1.7" transform="rotate(-35 22.0 17.2)" fill="#000"/><ellipse cx="14.0" cy="8.8" rx="4.2" ry="1.7" transform="rotate(35 14.0 8.8)" fill="#000"/><ellipse cx="14.0" cy="17.2" rx="4.2" ry="1.7" transform="rotate(-35 14.0 17.2)" fill="#000"/><ellipse cx="62.0" cy="8.8" rx="4.2" ry="1.7" transform="rotate(-35 62.0 8.8)" fill="#000"/><ellipse cx="62.0" cy="17.2" rx="4.2" ry="1.7" transform="rotate(35 62.0 17.2)" fill="#000"/><ellipse cx="70.0" cy="8.8" rx="4.2" ry="1.7" transform="rotate(-35 70.0 8.8)" fill="#000"/><ellipse cx="70.0" cy="17.2" rx="4.2" ry="1.7" transform="rotate(35 70.0 17.2)" fill="#000"/><ellipse cx="78.0" cy="8.8" rx="4.2" ry="1.7" transform="rotate(-35 78.0 8.8)" fill="#000"/><ellipse cx="78.0" cy="17.2" rx="4.2" ry="1.7" transform="rotate(35 78.0 17.2)" fill="#000"/><ellipse cx="86.0" cy="8.8" rx="4.2" ry="1.7" transform="rotate(-35 86.0 8.8)" fill="#000"/><ellipse cx="86.0" cy="17.2" rx="4.2" ry="1.7" transform="rotate(35 86.0 17.2)" fill="#000"/>
+      <ellipse cx="6" cy="13" rx="4" ry="1.6" fill="#000"/><ellipse cx="94" cy="13" rx="4" ry="1.6" fill="#000"/>
+      <circle cx="50" cy="13" r="3.6" fill="#000"/><circle cx="50" cy="13" r="1.3" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="sheet">
+  <!-- CIOCCOLATA CALDA -->
+  <div class="label" id="cioccolata">
+    <span class="corner tl"><svg><use href="#corner"/></svg></span><span class="corner tr"><svg><use href="#corner"/></svg></span>
+    <span class="corner bl"><svg><use href="#corner"/></svg></span><span class="corner br"><svg><use href="#corner"/></svg></span>
+    <h1>Cioccolata calda</h1>
+    <div class="rule"><i></i><svg><use href="#spark"/></svg><i></i></div>
+    <p>Versare il contenuto del sacchetto in un barattolo (senza i marshmallow) e mescolare. Per la cioccolata prendere <b>40&nbsp;g</b> di preparato (circa 2&nbsp;cucchiai), aggiungere <b>200&nbsp;ml</b> di latte freddo, mescolare e portare a bollore. Cuocere fino a quando si sarà addensata.</p>
+    <div class="wish">Buon Natale <svg><use href="#spark"/></svg></div>
+  </div>
+
+  <!-- CACHI SECCHI -->
+  <div class="label" id="cachi">
+    <span class="corner tl"><svg><use href="#corner"/></svg></span><span class="corner tr"><svg><use href="#corner"/></svg></span>
+    <span class="corner bl"><svg><use href="#corner"/></svg></span><span class="corner br"><svg><use href="#corner"/></svg></span>
+    <svg class="sprig"><use href="#sprig"/></svg>
+    <h1>Cachi secchi</h1>
+    <div class="year">2026</div>
+    <div class="wish">Buon Natale <svg><use href="#tree"/></svg></div>
+  </div>
+</div>
+</body>
+</html>
